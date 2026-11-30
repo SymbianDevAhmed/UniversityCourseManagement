@@ -1,336 +1,60 @@
-# 🎓 Java OOP - University Course Management System
+# 🎓 University Course Management
 
-> A Java Maven console application that simulates a simple university department and course enrollment system.
+<p align="center">A Java console demo of a university department, its course catalogue, and student enrolments.</p>
 
----
-
-## 📌 Project Overview
-
-The project demonstrates core **Object-Oriented Programming (OOP)** concepts in Java, including:
-
-- Abstraction
-- Inheritance
-- Polymorphism
-- Constructor Chaining
-- Method Overriding
-
-The system represents a university department that manages different types of courses and students.
-
-The application supports:
-
-- Creating a university department.
-- Creating Theory and Lab courses.
-- Adding courses to a department.
-- Creating students.
-- Enrolling students in different courses.
-- Displaying all available courses.
-- Displaying the courses enrolled by each student.
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge" alt="Java 21">
+  <img src="https://img.shields.io/badge/Build-Maven-C71A36?style=for-the-badge" alt="Build Maven">
+</p>
 
 ---
 
-## ✨ Features
+## 📌 What the project does
 
-- 🏫 Manage a university department.
-- 📚 Create Theory and Lab courses.
-- 👨‍🎓 Create and manage students.
-- 📝 Enroll students in different courses.
-- 📋 Display all available courses.
-- 🎓 Display courses enrolled by each student.
-- 🔄 Handle different course types through polymorphism.
-- 🧩 Demonstrate relationships between departments, students, and courses.
+The demo creates a Computer Science department, adds two theory courses and one lab, enrols two students, and prints the department catalogue and each student's courses. The scenario is defined in Java and runs automatically. Enrolments exist in memory for the duration of the run.
 
 ---
 
-## 🧩 Class Structure
+## ▶️ Run locally
 
-```text
-Course (Abstract)
-├── TheoryCourse
-└── LabCourse
+Install JDK 21 and Maven. From a terminal:
 
-Department
-├── Students
-└── Courses
-
-Student
-└── Courses
+```bash
+git clone https://github.com/SymbianDevAhmed/UniversityCourseManagement.git
+cd UniversityCourseManagement
+mvn compile
+java -cp target/classes org.example.Main
 ```
 
----
-
-## 📚 Classes
-
-### 📖 **`Course`**
-
-An abstract base class for all courses.
-
-**Attributes:**
-
-- `name` — Course name
-
-**Main Methods:**
-
-- Constructor
-- `getType()`
-- `toString()`
+In a Java IDE, open `pom.xml` as a Maven project and run [`org.example.Main`](src/main/java/org/example/Main.java).
 
 ---
 
-### 📘 **`TheoryCourse`**
+## 🧪 What to expect
 
-Represents a theory-based course.
+| Student | Courses |
+|---|---|
+| Ahmed | Java Fundamentals (Theory), Software Testing Lab (Lab) |
+| Mohamed | Object-Oriented Programming (Theory), Software Testing Lab (Lab) |
 
-**Extends:**
-
-- `Course`
-
-**Main Methods:**
-
-- Constructor
-- `getType()`
-- `toString()`
+To try a different scenario, change the courses or calls to `Student.enroll()` in [`Main.java`](src/main/java/org/example/Main.java), compile, and run again.
 
 ---
 
-### 🧪 **`LabCourse`**
+## 🧩 How the code is organised
 
-Represents a laboratory course.
+| Class | Responsibility |
+|---|---|
+| `Main` | Creates the sample department, courses and students, then prints the results. |
+| `Department` | Holds the department's course catalogue and students. |
+| `Student` | Holds a student's name and enrolled courses. |
+| `Course` | Abstract base class that keeps the course name and defines `getType()`. |
+| `TheoryCourse`, `LabCourse` | Call the base constructor and override `getType()` and `toString()`. |
 
-**Extends:**
-
-- `Course`
-
-**Main Methods:**
-
-- Constructor
-- `getType()`
-- `toString()`
+The department and student collections store courses as `Course` references. The concrete course determines the type and text printed at runtime, demonstrating inheritance and polymorphism. Browse the [Java source](src/main/java/org/example/) and [Maven configuration](pom.xml).
 
 ---
 
-### 👨‍🎓 **`Student`**
+## 👨‍💻 Developer
 
-Represents a university student and the courses they are enrolled in.
-
-**Main Responsibilities:**
-
-- Store student information.
-- Store enrolled courses.
-- Enroll in courses.
-- Display enrolled courses.
-
----
-
-### 🏫 **`Department`**
-
-Represents a university department.
-
-**Main Responsibilities:**
-
-- Store available courses.
-- Store students.
-- Add courses.
-- Add students.
-- Manage course enrollment.
-
----
-
-### ▶️ **`Main`**
-
-The entry point of the application.
-
-It creates the department, courses, and students, performs course enrollment, and displays the results in the console.
-
----
-
-## 🧠 OOP Concepts Demonstrated
-
-### 🔹 **Abstraction**
-
-`Course` is an abstract class that contains the common `name` attribute and the abstract `getType()` method.
-
----
-
-### 🔹 **Inheritance**
-
-`TheoryCourse` and `LabCourse` extend the `Course` abstract class.
-
-```text
-Course
-├── TheoryCourse
-└── LabCourse
-```
-
----
-
-### 🔹 **Polymorphism**
-
-Both course types are stored using the parent type:
-
-```java
-List<Course>
-```
-
-This allows the program to handle `TheoryCourse` and `LabCourse` objects through the common `Course` reference.
-
----
-
-### 🔹 **Constructor Chaining**
-
-Child classes use:
-
-```java
-super(name);
-```
-
-to call the constructor of the parent `Course` class.
-
----
-
-### 🔹 **Method Overriding**
-
-Both `TheoryCourse` and `LabCourse` override:
-
-```java
-getType()
-```
-
-and
-
-```java
-toString()
-```
-
-to provide their own implementations.
-
----
-
-## 🛠️ Technologies Used
-
-<div align="center">
-
-<img src="https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21">
-<img src="https://img.shields.io/badge/Maven-3.9+-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white" alt="Maven 3.9+">
-<img src="https://img.shields.io/badge/IntelliJ%20IDEA-2026.2-000000?style=for-the-badge&logo=intellijidea&logoColor=white" alt="IntelliJ IDEA 2026.2">
-<img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
-<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
-
-</div>
-
----
-
-## 🏗️ Project Structure
-
-```text
-UniversityCourseManagementSystem/
-├── src/
-│   └── main/
-│       └── java/
-│           └── org/
-│               └── example/
-│                   └── universitycoursemanagementsystem/
-│                       ├── Course.java
-│                       ├── TheoryCourse.java
-│                       ├── LabCourse.java
-│                       ├── Student.java
-│                       ├── Department.java
-│                       └── Main.java
-├── .gitignore
-├── pom.xml
-└── README.md
-```
-
----
-
-## ▶️ How to Run
-
-### Prerequisites
-
-Make sure you have:
-
-- Java JDK 21 or later.
-- Maven.
-- IntelliJ IDEA or another Java IDE.
-
-### Steps
-
-1. Clone the repository.
-2. Open the project in IntelliJ IDEA.
-3. Make sure Maven dependencies are loaded.
-4. Open `Main.java`.
-5. Run the `main()` method.
-6. Review the courses and student enrollments displayed in the console.
-
----
-
-## 📊 Example Output
-
-```text
-Department: Computer Science
-
-All Courses:
-TheoryCourse{name='Java Fundamentals'} - Type: Theory
-LabCourse{name='Software Testing Lab'} - Type: Lab
-TheoryCourse{name='Object-Oriented Programming'} - Type: Theory
-
-Student Courses:
-Ahmed:
-- TheoryCourse{name='Java Fundamentals'} - Type: Theory
-- LabCourse{name='Software Testing Lab'} - Type: Lab
-
-Mohamed:
-- TheoryCourse{name='Object-Oriented Programming'} - Type: Theory
-- LabCourse{name='Software Testing Lab'} - Type: Lab
-```
-
----
-
-## 📊 Course Types
-
-| Course Type | Class | Description |
-|---|---|---|
-| Theory | `TheoryCourse` | Represents a theory-based course |
-| Lab | `LabCourse` | Represents a practical laboratory course |
-
----
-
-## 🔗 Object Relationships
-
-```text
-Department
-   │
-   ├── List<Student>
-   │       │
-   │       └── List<Course>
-   │
-   └── List<Course>
-           │
-           ├── TheoryCourse
-           └── LabCourse
-```
-
-The project demonstrates how objects can be related and managed using Java collections and inheritance.
-
----
-
-## 🎯 Learning Objective
-
-The purpose of this project is to strengthen practical understanding of **Java Object-Oriented Programming** by building a simple university course management system.
-
-The project provides practical experience with:
-
-- Designing abstract classes.
-- Applying inheritance.
-- Implementing polymorphism.
-- Using constructor chaining.
-- Overriding methods.
-- Working with `List<Course>`.
-- Managing students and courses.
-- Creating relationships between objects.
-- Building a console-based Java application.
-
----
-
-## 👨‍💻 Author
-
-**Ahmed Gaber**
+**[Ahmed Gaber](https://github.com/SymbianDevAhmed)**
